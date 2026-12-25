@@ -76,11 +76,80 @@ button:focus-visible{outline-color:#235451}
 @media(max-height:750px) and (min-aspect-ratio:7/10){#hint{display:none}nav{top:93%}}
 @media(max-height:370px){main{--u:.91dvh}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+#customize{position:absolute;top:max(env(safe-area-inset-top),24px);left:26px;height:44px;padding:0 17px;gap:7px}
+#customize svg{width:20px}
+#studio{position:fixed;margin:auto max(4vw,18px) auto auto;inset:0;width:354px;max-width:calc(100% - 24px);max-height:calc(100dvh - 20px);overflow:auto;border:1px solid #fffcf2;border-radius:25px;background:linear-gradient(143deg,#fffaf1,#fff3e5);color:#55321f;padding:26px;box-shadow:0 18px 65px #572e1933,0 3px 10px #4923120b;overscroll-behavior:contain}
+#studio::backdrop{background:#64330005}
+#studio header,.nameRow,.actions{display:flex;align-items:center;justify-content:space-between}
+#studio header{margin-bottom:19px}
+h2{margin:0;font:600 22px/1.4 "Songti TC","Noto Serif TC",serif;letter-spacing:.09em}
+#studio #cancel{border:0;box-shadow:none;background:none;backdrop-filter:none;padding:0;width:36px;height:36px;margin-right:-6px}
+#studio label,#studio legend{font-size:14px;letter-spacing:.04em;font-weight:500}
+#counter,#privacy{color:#865e49;font-size:12px;line-height:1.5}
+#engraving,#manual{border:1px solid #d1b195;background:#fffdf9;color:#49291c;border-radius:12px;padding:9px 13px;line-height:1.4;width:100%;height:46px;font-size:17px;font-family:inherit;margin:7px 0 0;user-select:text;-webkit-user-select:text}
+#studio input:focus-visible,#gems input:focus-visible+i{outline:2px solid #804122;outline-offset:2px}
+fieldset{border:none;min-width:0;margin:22px 0;padding:0}
+legend{padding:0}
+#gems{display:flex;justify-content:space-between;gap:6px;margin:7px -5px 0}
+#gems label{display:grid;justify-items:center;gap:9px;position:relative;cursor:pointer;flex:1;padding:6px 0 1px;color:#72452d}
+#gems input{opacity:0;position:absolute;width:100%;height:100%;cursor:pointer;margin:0;z-index:1}
+#gems i{display:block;width:36px;height:36px;border-radius:50%;--lo:#175665;--mid:#42b2b9;--hi:#a7ebe6;background:radial-gradient(circle at 31% 24%,#fff 0%,#fffee2bb 4%,transparent 13%),repeating-linear-gradient(125deg,transparent 0px,#fff3 1px,transparent 2px 9px),radial-gradient(circle at 40% 33%,var(--hi),var(--mid) 37%,var(--lo) 72%,var(--mid));box-shadow:inset 0 0 2px 1px #451c0f55,0 3px 4px #47261329}
+#gems label:nth-child(2) i{--lo:#954259;--mid:#e6808e;--hi:#ffe5df}
+#gems label:nth-child(3) i{--lo:#23483c;--mid:#669c72;--hi:#d7edba}
+#gems label:nth-child(4) i{--lo:#563469;--mid:#ac7cca;--hi:#f1dcff}
+#gems input:checked+i{box-shadow:0 0 0 3px #fff6eb,0 0 0 4.8px #a25f2f,0 6px 10px #61361836}
+.actions{gap:10px}
+.actions button{height:45px;font-size:15px;padding:0 13px;white-space:nowrap}
+.actions #copy{flex:1;border-color:#c59875}
+#apply{padding:0 24px;background:#87432b;color:#fff8e7}
+#privacy{display:block;margin-top:12px;letter-spacing:.02em}
+#manual{font-size:16px}
+.editing #hint,.editing nav,.editing #photo,.editing #customize{visibility:hidden}
+.editing #orb{left:var(--cx);top:var(--cy);width:var(--diam);height:var(--diam)}
+.editing h1{left:var(--cx);width:auto;top:calc(var(--cy) - var(--diam)*.522);transform:translateX(-50%);font-size:calc(var(--diam)*.073)}
+#msg{z-index:3}
+@media(max-width:970px){#customize{width:40px;height:40px;padding:0;top:max(12px,env(safe-area-inset-top));left:12px}#customize span{display:none}}
+@media(max-width:780px) and (orientation:portrait),(max-width:600px){
+ #studio{margin:auto auto max(10px,env(safe-area-inset-bottom));width:min(430px,calc(100% - 24px));border-radius:21px;padding:15px 21px}
+ #studio header{margin-bottom:7px}h2{font-size:20px}
+ #engraving{height:40px;margin-top:4px}
+ #gems i{width:30px;height:30px}#gems label{font-size:13px;gap:7px}#gems{margin-top:4px}
+ fieldset{margin:13px 0}#privacy{margin-top:8px}
+ .actions button{height:42px}
+ .editing h1{display:none}
+}
+@media(max-height:500px) and (orientation:landscape){
+ #studio{margin:auto 12px auto auto;width:306px;padding:14px 19px;border-radius:18px}
+ #studio header{margin:0}#studio h2{font-size:18px}#gems i{width:26px;height:26px}
+ #engraving{height:38px;margin-top:3px}fieldset{margin:10px 0}#gems{margin-top:0}#privacy{margin-top:6px}
+ .actions button{height:38px;font-size:14px}
+}
+@media(max-width:360px){#studio{padding:12px 14px}#apply{padding:0 16px}.actions #copy{padding:0 9px;font-size:14px}}
+
 </style></head>
 <body><main>
 <canvas id="sky"></canvas><canvas id="ribbons"></canvas><canvas id="air"></canvas>
 <canvas id="orb" tabindex="0" aria-label="Owen 的聖誕水晶球。拖曳或用方向鍵旋轉，輕點或按空白鍵搖雪。"></canvas>
 <h1><svg viewBox="0 0 90 24" fill="currentColor"><path id="flare" d="M0 12L57 11.4L57 12.6ZM69 0Q70 11 78 12Q70 13 69 24Q68 13 60 12Q68 11 69 0M83 3L84 6L87 7L84 8L83 11L82 8L79 7L82 6Z"/></svg>Merry Christmas<svg viewBox="0 0 90 24" fill="currentColor"><use href="#flare"/></svg></h1>
+<button id="customize" aria-label="訂製水晶球" title="訂製水晶球" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><path d="M2.5 8.5h19v4h-19zM4.5 12.5v8.3h15v-8.3M12 8.5v12M12 8C11 5 10 2.7 7.5 2.7c-3.8 0-3.7 5.3 1.1 5.3H12c1-3 2-5.3 4.5-5.3 3.8 0 3.7 5.3-1.1 5.3z"/></svg><span>訂製</span></button>
+<dialog id="studio" aria-labelledby="designTitle">
+<form id="giftForm">
+<header><h2 id="designTitle">訂製水晶球</h2><button type="button" id="cancel" aria-label="取消修改" title="取消修改" autofocus><svg viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></svg></button></header>
+<div class="nameRow"><label for="engraving">底座刻字</label><span id="counter">4 / 10</span></div>
+<input id="engraving" type="text" autocomplete="off" spellcheck="false" placeholder="輸入名字或暱稱" dir="auto" enterkeyhint="done" aria-describedby="counter" maxlength="40">
+<fieldset><legend>珠飾配色</legend>
+<div id="gems">
+<label><input type="radio" name="gem" value="sea" checked><i></i>海藍</label>
+<label><input type="radio" name="gem" value="rose"><i></i>玫瑰</label>
+<label><input type="radio" name="gem" value="sage"><i></i>松綠</label>
+<label><input type="radio" name="gem" value="iris"><i></i>紫晶</label>
+</div></fieldset>
+<div class="actions"><button type="button" id="copy"><svg viewBox="0 0 24 24"><path d="M9.5 14.5l5-5m-2.8-3.1 2.4-2.3A4.1 4.1 0 0 1 20 10l-3 3a4 4 0 0 1-4.5.8m-.2 3.8L10 20a4.2 4.2 0 0 1-6-6l3-3a4 4 0 0 1 4.5-.8"/></svg>複製專屬連結</button><button id="apply" type="submit">完成</button></div>
+<small id="privacy" aria-live="polite">連結會包含刻字和配色，拿到連結的人都能看見。</small>
+<input id="manual" aria-label="手動複製專屬連結" readonly hidden>
+</form>
+</dialog>
+
 <button id="photo" title="儲存紀念照" aria-label="儲存紀念照"><svg viewBox="0 0 24 24"><path d="M8 6l1.5-2.5h5L16 6h4a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z"/><circle cx="12" cy="12.8" r="4.1"/></svg></button>
 <nav aria-label="水晶球互動">
 <button id="turn" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M7 7C4 8 2 9.7 2 12s2 4 5 5m10 0c3-1 5-2.7 5-5s-2-4-5-5M4 18l3.5-.8-1.2-3.3M20 6l-3.5.8 1.2 3.3M12 3v18"/></svg><span>旋轉</span></button>
@@ -104,11 +173,41 @@ function grad(g,cols){cols.forEach((s,i)=>g.addColorStop(i/(cols.length-1),s));r
 function spot(c,x,y,r,colors,ratio=1){c.save();c.translate(x,y);c.scale(1,ratio);c.fillStyle=grad(c.createRadialGradient(0,0,0,0,0,r),colors);c.fillRect(-r,-r,r*2,r*2);c.restore()}
 function sparkle(c,x,y,r){c.beginPath();c.moveTo(x,y-r);for(let i=0;i<4;i++){let a=i*pi/2;c.quadraticCurveTo(x+.05*r*(cos(a)+sin(a)),y+.05*r*(sin(a)-cos(a)),x+r*cos(a),y+r*sin(a))}c.fill()}
 let W,H,U,dpr,polar=false,still=false;
+const palettes={
+ sea:{gem:0x118e97,wrap:0x167d85,bead:0xe5a95b,stone:['#94e1db','#40b6bf','#247f8b','#15576a','#68c1c1'],light:['#c18f77','#e9c5ae','#fff0db','#e8c5a7','#bf8e75'],sky:[.82,.455,.31,.062,.134,.21]},
+ rose:{gem:0xde738b,wrap:0xa33a56,bead:0xe7a578,stone:['#ffe2cf','#ed8d9d','#c95372','#903b58','#ffb4bf'],light:['#b47c79','#edb6af','#fff1de','#f2bfc3','#ce8b87'],sky:[.99,.52,.47,.205,.061,.167]},
+ sage:{gem:0x57965a,wrap:0x3e6749,bead:0xe1bc75,stone:['#d8f5b0','#7bb679','#488151','#1e4839','#9dd39d'],light:['#908c68','#dad9b6','#fff5d6','#d3d3af','#9b9a7c'],sky:[.72,.68,.4,.047,.168,.155]},
+ iris:{gem:0xa671ca,wrap:0x784e98,bead:0xe7bd85,stone:['#efdfff','#bd91d8','#9854ab','#56366e','#ce9ae1'],light:['#8a6a80','#d3b3c3','#fae4df','#d4c7db','#a88ba2'],sky:[.88,.54,.58,.137,.094,.26]}
+}
+const splitName=typeof Intl.Segmenter==='function'?new Intl.Segmenter('zh-Hant',{granularity:'grapheme'}):null
+function glyphs(text){return splitName?[...splitName.segment(text)].map(x=>x.segment):Array.from(text)}
+function safeName(raw){return glyphs(String(raw).slice(0,80).normalize('NFC').replace(/[\x00-\x1f\x7f\u202a-\u202e\u2066-\u2069]/g,'')).slice(0,10).join('')}
+function readDesign(){
+ const q=new URLSearchParams(location.hash.slice(1)),gem=q.get('gem')
+ return {name:q.has('to')?safeName(q.get('to')).trim():'Owen',gem:Object.hasOwn(palettes,gem)?gem:'sea'}
+}
+const main=$('main'),studio=$('#studio'),field=$('#engraving'),opener=$('#customize')
+let design=readDesign(),palette=palettes[design.gem],editing=false,sceneX,sceneY
+const stones=[]
+function layout(){
+ W=innerWidth;H=innerHeight;dpr=min(2,devicePixelRatio||1);sceneX=W/2;sceneY=H*.499;
+ if(editing){
+  const box=studio.getBoundingClientRect(),bottom=(W<=780&&H>=W)||(W<=600&&H>500);
+  let size
+  if(bottom){
+    sceneY=box.top*.505;size=min(box.top*1.104,W*1.345);
+  }else{
+    sceneX=box.left*.51;sceneY=H*.53;size=min(H*.89,box.left*1.13);
+  }
+  main.style.setProperty('--cx',sceneX+'px');main.style.setProperty('--cy',sceneY+'px');main.style.setProperty('--diam',max(30,size)+'px')
+ }
+ U=orb.clientWidth/92
+}
 const motes=Array.from({length:145},()=>[rand(),rand(),rand(),rand()*6]);
 // Warm light on linen, long pendant shadows.
 function room(c,floor){
- c.fillStyle=grad(c.createLinearGradient(W*.18,0,W*.88,H),['#c18f77','#e9c5ae','#fff0db','#e8c5a7','#bf8e75']);c.fillRect(0,0,W,H)
- spot(c,W*.48,H*.425,58*U,['#fff5e6','#fff5e7aa','#fff3d500'],1.02)
+ c.fillStyle=grad(c.createLinearGradient(W*.18,0,W*.88,H),palette.light);c.fillRect(0,0,W,H)
+ spot(c,sceneX,sceneY-7*U,58*U,['#fff5e6','#fff5e7aa','#fff3d500'],1.02)
  c.save();c.translate(W*.64,H*.4);c.rotate(.57)
  for(let i of [-.6,-.31,.02,.39]){let x=W*i,wd=W*(i===.02?.06:.18)
  c.fillStyle=grad(c.createLinearGradient(x-wd,0,x+wd,0),['#75371600','#7334160e','#78381925','#7436180f','#76381800'])
@@ -139,13 +238,13 @@ function room(c,floor){
   let r=rand()**3*U*2.1+1;c.globalAlpha=.35+rand()*.47;spot(c,x,y,r*1.9,['#fffdecb3','#fffbde55','#fff9dd00'])
   if(i%8===0){c.fillStyle='#fffbea';sparkle(c,x,y,U*(.49+.56*rand()))}}
  c.globalAlpha=1
- spot(c,W/2+4*U,floor+1.42*U,42*U,['#422213a9','#5f321f77','#95513640','#703e2800'],.197)
- spot(c,W/2,floor+1.8*U,30*U,['#3c190ef5','#341508d1','#4220169a','#5c291100'],.167)
- spot(c,W/2,floor+4*U,25*U,['#532b1ec4','#6e422281','#76351800'],.086)
+ spot(c,sceneX+4*U,floor+1.42*U,42*U,['#422213a9','#5f321f77','#95513640','#703e2800'],.197)
+ spot(c,sceneX,floor+1.8*U,30*U,['#3c190ef5','#341508d1','#4220169a','#5c291100'],.167)
+ spot(c,sceneX,floor+4*U,25*U,['#532b1ec4','#6e422281','#76351800'],.086)
 }
 // Original brass and wax-cord sun catchers. Measurements in pendant units.
 function charms(c){
- const brass=['#67361f','#e9ac66','#fff1c2','#c58c48','#88562c','#ffc980'],pearl=['#fffcf0','#f8e9d4','#d6af88','#885845'],stone=['#8de4da','#2faaa9','#106c7b','#0c4360'],clay=['#ffc999','#c6744d','#934021','#532413']
+ const brass=['#67361f','#e9ac66','#fff1c2','#c58c48','#88562c','#ffc980'],pearl=['#fffcf0','#f8e9d4','#d6af88','#885845'],stone=palette.stone.slice(0,4),clay=['#ffc999','#c6744d','#934021','#532413']
  function cord(x,y,X,Y,wd,color){
   c.beginPath();c.moveTo(x,y);c.lineTo(X,Y);c.strokeStyle=color;c.lineWidth=wd;c.stroke()
  }
@@ -166,7 +265,7 @@ function charms(c){
  function drop(y,r){
   c.save();c.translate(0,y)
   c.beginPath();c.moveTo(0,0);c.bezierCurveTo(.2*r,.48*r,r,1.22*r,r,1.92*r);c.bezierCurveTo(r,3.35*r,-r,3.35*r,-r,1.92*r);c.bezierCurveTo(-r,1.22*r,-.2*r,.48*r,0,0)
-  c.fillStyle=grad(c.createRadialGradient(-r*.51,r*1.36,.05,0,r*1.69,1.43*r),['#94e1db','#40b6bf','#247f8b','#15576a','#68c1c1'])
+  c.fillStyle=grad(c.createRadialGradient(-r*.51,r*1.36,.05,0,r*1.69,1.43*r),palette.stone)
   c.fill();c.strokeStyle='#714429';c.lineWidth=r*.15;c.stroke();c.strokeStyle='#ffce88';c.lineWidth=r*.073;c.stroke()
   c.save();c.clip()
   for(let j=0;j<48;j++){let x=(rand()*2-1)*r,z=rand()*3*r;cord(x,z,x+rand()*r*.55,z-r*.57,.085+rand()*.34,rand()<.55?'#ecf6de70':'#11374270')}c.restore()
@@ -215,29 +314,29 @@ function charms(c){
  const limit=H/2-48*U;
  if(limit>65){
  s=min(s,(limit-12)/136)
- strand(side<0?W*.088:W*.827,limit*.53,s,side<0?1:2)
+ strand(side<0?W*.173:W*.827,limit*.53,s,side<0?1:2)
  }else if(W>540){strand(side<0?W*.036:W*.963,.196*H,s*.87,side<0?1:2)}
  }else{
  for(let i=0;i<3;i++){
- let x=W/2+side*(32*U+gap*[.24,.58,.845][i]);if(side===1&&W-x<73)x=W-73
+ let x=W/2+side*(32*U+gap*[.24,.58,.845][i]);if(side===1&&W-x<73)x=W-73;if(side<0&&x<122)x=122
  let h=(side<0?[.156,.322,.239]:[.238,.162,.355])[i]*H
- if((gap<24*U||gap<255)&&i===2)continue
+ if((gap<24*U||gap<255||side<0&&gap<335)&&i===2)continue
  strand(x,h,scale*(i===1?1.16:.9),side<0?[0,1,3][i]:[3,2,0][i])
  }
  }}
 }
 function background(){
- W=innerWidth;H=innerHeight;dpr=min(2,devicePixelRatio||1);U=orb.clientWidth/92;
+ layout();
  for(const a of [sky,air]){a.width=W*dpr;a.height=H*dpr;a.getContext('2d').scale(dpr,dpr)}
  ribbons.width=620;ribbons.height=420;seed=525;
- const c=sky.getContext('2d');room(c,.499*H+31*U);charms(c)
+ const c=sky.getContext('2d');room(c,sceneY+31*U);if(!editing)charms(c)
 }
 
 function atmosphere(t){
  const c=air.getContext('2d');c.clearRect(0,0,W,H);
  for(let [a,b,q,d] of motes){
  let x=a*W+sin(t*.23+d)*14,y=(b*H+t*(2+q*7))%(H+10)-5;
- if(abs(x-W/2)<30*U && abs(y-H/2)<33*U)continue;
+ if(abs(x-sceneX)<30*U && abs(y-sceneY)<33*U)continue;
  c.globalAlpha=.57+.32*cos(d+t*.65);c.fillStyle='#ffffeb';c.beginPath();c.arc(x,y,.35+1.4*q,0,tau);c.fill()}
  if(!polar)return;
  let p=ribbons.getContext('2d');p.clearRect(0,0,620,420)
@@ -272,6 +371,9 @@ function box(p,x,y,z,w,h,d,m,r=0){let a=mesh(p,unit,m,x,y,z);a.scale.set(w,h,d);
 function ball(p,x,y,z,r,m,ry=r,rz=r){let a=mesh(p,r<.088?bead:sphere,m,x,y,z);a.scale.set(r,ry,rz);return a}
 function cyl(p,x,y,z,rt,rb,h,m,n=24){return mesh(p,new T.CylinderGeometry(rt,rb,h,n),m,x,y,z)}
 function rod(p,a,b,r,m,n=9){let d=b.clone().sub(a),o=cyl(p,...a.clone().lerp(b,.5).toArray(),r,r,d.length(),m,n);o.quaternion.setFromUnitVectors(v(0,1,0),d.normalize());return o}
+function enamel(key){let m=mat(palette[key]);m.userData.pigment=key;return m}
+const accent=enamel('gem'),trim=enamel('wrap'),spacer=enamel('bead')
+accent.shininess=64;accent.specular.set(0xfdf5cf)
 const light=flat(0xffe2a6),hot=flat(0xfff8cb),red=mat(0xb3422f),brass=mat(0xe5a95b),snow=mat(0xf9eadb),pine=mat(0x194b43),wood=mat(0x5a2518),dark=mat(0x231320);
 brass.shininess=55;brass.specular.set(0xffffca);red.specular.set(0x954030);red.shininess=70;
 const halo=buf(128);spot(halo,64,64,64,['#fff','#ffffff67','#ffffff26','#ffffff0d','#ffffff00']);const halomap=texture(halo);
@@ -310,7 +412,7 @@ function fir(x,z,height,R,fancy=false){
    }
    for(let k=0;k<N;k++){let a=k*tau/N+i*.41,rr=r*.985,xx=rr*sin(a),zz=rr*cos(a),yy=y-.016+.042*cos(4*a+i);
    bulb(p,xx,yy,zz,.032,k%3===1?hot:light);
-   if(k%2===0){a+=pi/N;let u=.066+rand()*.032;ball(p,sin(a)*rr*.95,y+.052,cos(a)*rr*.95,u,[mat(0x0e939e),brass,mat(0xf6d5ad),red][(k/2+i)%4])}}
+   if(k%2===0){a+=pi/N;let u=.066+rand()*.032;ball(p,sin(a)*rr*.95,y+.052,cos(a)*rr*.95,u,[accent,spacer,mat(0xf6d5ad),red][(k/2+i)%4])}}
   }
  }
  if(fancy){let sh=new T.Shape();
@@ -390,7 +492,7 @@ function gift(x,z,size,m,rib,angle){
  box(p,0,.482,0,.164,.95,1.074,rib);box(p,0,.482,0,1.076,.961,.164,rib)
  for(let s of [-1,1]){let bow=mesh(p,new T.TorusGeometry(.151,.042,8,16),rib,.134*s,1.056,0);bow.scale.y=.59;bow.rotation.z=s*.5}
 }
-gift(.827,1.097,.389,red,brass,-.28);gift(1.331,.957,.292,brass,red,.16);gift(.544,1.417,.226,0x167d85,brass,.27);gift(-.52,-1.23,.34,red,cream,.5)
+gift(.827,1.097,.389,red,brass,-.28);gift(1.331,.957,.292,brass,red,.16);gift(.544,1.417,.226,trim,brass,.27);gift(-.52,-1.23,.34,red,cream,.5)
 function lamp(x,z){
  let p=group(village,x,ground,z);soft(village,x,z,.68,.61);
  cyl(p,0,.079,0,.074,.139,.16,dark);cyl(p,0,.49,0,.029,.049,.95,dark);
@@ -438,23 +540,23 @@ function batch(root,cast=true){
  root.updateMatrixWorld(true);const sets=new Map(),old=[];
  root.traverse(o=>{
  if(!o.isMesh||o.material.transparent)return;
- const m=o.material,key=m.isMeshBasicMaterial?'lit':m===brass?'gold':m===red?'red':'opaque';
+ const m=o.material,key=m.userData.pigment?m.userData.pigment:m.isMeshBasicMaterial?'lit':m===brass?'gold':m===red?'red':'opaque';
  if(!sets.has(key))sets.set(key,{P:[],N:[],C:[],I:[],m:m.clone()})
  let {P,N,C,I}=sets.get(key),g=o.geometry,attr=g.attributes,idx=g.index,B=P.length/3,norm=new T.Matrix3().getNormalMatrix(o.matrixWorld),vec=v(0,0,0);
  for(let j=0;j<attr.position.count;j++){
  vec.fromBufferAttribute(attr.position,j).applyMatrix4(o.matrixWorld);P.push(vec.x,vec.y,vec.z)
- vec.fromBufferAttribute(attr.normal,j).applyMatrix3(norm).normalize();N.push(vec.x,vec.y,vec.z);C.push(m.color.r,m.color.g,m.color.b)}
+ vec.fromBufferAttribute(attr.normal,j).applyMatrix3(norm).normalize();N.push(vec.x,vec.y,vec.z);if(m.userData.pigment)C.push(1,1,1);else C.push(m.color.r,m.color.g,m.color.b)}
  for(let j=0;j<(idx?idx.count:attr.position.count);j++)I.push(B+(idx?idx.getX(j):j))
  old.push(o)})
  old.forEach(o=>o.removeFromParent())
  for(let {P,N,C,I,m} of sets.values()){
  let g=new T.BufferGeometry();g.setIndex(I);for(let [name,data] of [['position',P],['normal',N],['color',C]])g.setAttribute(name,new T.Float32BufferAttribute(data,3))
- m.color.set(0xffffff);m.vertexColors=true;const combined=mesh(root,g,m);if(!cast)combined.castShadow=combined.receiveShadow=false}
+ if(m.userData.pigment)stones.push([m.userData.pigment,m]);else m.color.set(0xffffff);m.vertexColors=true;const combined=mesh(root,g,m);if(!cast)combined.castShadow=combined.receiveShadow=false}
 }
 batch(village);
 // Gold leaf on turned cranberry lacquer
 const label=buf(2048,256);label.fillStyle='white';label.strokeStyle='white';label.lineCap='round';label.lineWidth=5;
-label.font='italic 600 156px "Snell Roundhand", "Apple Chancery", "Palatino Linotype", Georgia, serif';label.textAlign='center';label.textBaseline='middle';label.fillText('Owen',1024,123,430)
+const inscription=texture(label)
 const vertex=`
  varying vec3 N;varying vec3 V;varying vec3 P;
  void main(){
@@ -463,7 +565,7 @@ const vertex=`
   gl_Position=projectionMatrix*pos;
  }`;
 function lathe(profile,metal,printed=false){
- let m=new T.ShaderMaterial({vertexShader:vertex,uniforms:{leaf:{value:texture(label)},metal:{value:metal},printed:{value:printed}},fragmentShader:`
+ let m=new T.ShaderMaterial({vertexShader:vertex,uniforms:{leaf:{value:inscription},metal:{value:metal},printed:{value:printed}},fragmentShader:`
  varying vec3 N;varying vec3 V;varying vec3 P;
  uniform sampler2D leaf;uniform bool printed,metal;
  float stripe(float x,float a,float b){return exp(-pow(abs((x-a)/b),2.));}
@@ -496,10 +598,11 @@ function band(y,r,h,w){
 }
 band(-3.037,2.413,.039,.045);band(-2.898,2.38,.025,.037);band(-2.816,2.273,.033,.042);band(-2.731,2.247,.011,.019);band(-2.275,2.252,.011,.02);band(-2.199,2.331,.032,.041);band(-2.062,2.319,.036,.047);band(-2.008,2.235,.039,.068);
 // Hand-knotted band with turquoise cabochons
-const lace=group(scene), flax=mat(0xefca9e), leather=mat(0x8b4426), blue=mat(0x178b92), ivory=mat(0xffecd5);
-function stitch(points,r,m){let curve=new T.CatmullRomCurve3(points);mesh(lace,new T.TubeGeometry(curve,points.length*2,r,6,false),m)}
+const bands=[], flax=mat(0xefca9e), leather=mat(0x8b4426), blue=accent, ivory=mat(0xffecd5);
+let lace;function stitch(points,r,m){let curve=new T.CatmullRomCurve3(points);mesh(lace,new T.TubeGeometry(curve,points.length*2,r,6,false),m)}
 function polarPoint(a,y,d=0){let r=2.273+d;return v(r*sin(a),y-2.504,r*cos(a))}
 for(let sign of [-1,1]){
+ lace=group(scene);bands.push(lace)
  for(let row of [-1,1])for(let cord of [-1,1]){
  const strand=[]
  for(let j=0;j<=156;j++){
@@ -517,8 +620,8 @@ for(let sign of [-1,1]){
  ball(lace,...polarPoint(a,0,.074).toArray(),.064,brass)
  ball(lace,...polarPoint(a,0,.114).toArray(),.042,j%2?leather:blue)
  }
-}
 batch(lace,false)
+}
 
 // Spherical reflections: broad softboxes, long grazing highlights and a double rim.
 const domeGeom=new T.SphereGeometry(3,144,96,0,tau,0,Math.acos(-2.06/3));
@@ -544,9 +647,9 @@ void main(){
  gl_FragColor=vec4(tint,min(.95,b));
 }`})
 const dome=mesh(glass,domeGeom,domeMat);dome.castShadow=dome.receiveShadow=false;dome.renderOrder=14
-let back=mesh(glass,domeGeom,new T.ShaderMaterial({transparent:true,depthWrite:false,side:T.BackSide,vertexShader:vertex,fragmentShader:`
-varying vec3 N;varying vec3 V;
-void main(){vec3 n=normalize(N);float d=abs(dot(n,normalize(V)));vec3 c=mix(vec3(.82,.455,.31),vec3(.062,.134,.21),smoothstep(-.78,.85,n.y));gl_FragColor=vec4(c,.91+.055*(1.-d));}`}))
+const duskLow=new T.Color(),duskHigh=new T.Color();let back=mesh(glass,domeGeom,new T.ShaderMaterial({uniforms:{lowColor:{value:duskLow},highColor:{value:duskHigh}},transparent:true,depthWrite:false,side:T.BackSide,vertexShader:vertex,fragmentShader:`
+varying vec3 N;varying vec3 V;uniform vec3 lowColor;uniform vec3 highColor;
+void main(){vec3 n=normalize(N);float d=abs(dot(n,normalize(V)));vec3 c=mix(lowColor,highColor,smoothstep(-.78,.85,n.y));gl_FragColor=vec4(c,.91+.055*(1.-d));}`}))
 back.renderOrder=-5;back.castShadow=back.receiveShadow=false;
 // A small crescent above the chimney
 const moonPath=new T.Shape();
@@ -583,7 +686,7 @@ function snowStep(t,dt){
  }
  geo.attributes.position.needsUpdate=true
  }}
-const rig=group(scene);rig.add(cam,base,glass,lace);
+const rig=group(scene);rig.add(cam,base,glass,...bands);
 const turn=$('#turn'),aurora=$('#aurora'),msg=$('#msg')
 let t=0,angle=0,vel=0,spinning=false,tilt=.161,targetTilt=.161,down=null,shakeTime=-15,last=0,prevAir=-1
 function resize(){
@@ -610,6 +713,7 @@ for(const name of ['pointerup','pointercancel','lostpointercapture'])orb.addEven
 turn.onclick=()=>{spin(!spinning);vel=0};$('#shake').onclick=shake
 aurora.onclick=()=>{polar=!polar;aurora.setAttribute('aria-pressed',polar);$('main').classList.toggle('polar',polar);rim.color.set(polar?0x50ffdb:0xffd1ab);hemi.groundColor.set(polar?0xcf92ff:0xc49175)}
 addEventListener('keydown',e=>{
+ if(editing)return;
  if(e.code==='Space'&&e.target.tagName!=='BUTTON'){e.preventDefault();if(!e.repeat)shake()}
  if(e.key==='ArrowLeft'||e.key==='ArrowRight'){spin(false);vel=0;angle+=e.key==='ArrowLeft'?.17:-.17;e.preventDefault()}
  if(e.key==='Home'){spin(false);angle=0;targetTilt=.161;vel=0}
@@ -645,8 +749,98 @@ $('#photo').onclick=()=>{
  const h=$('h1').getBoundingClientRect(),size=parseFloat(getComputedStyle($('h1')).fontSize)
  out.fillStyle=polar?'#fff3d9':'#733e2b';out.font='italic 500 '+size+'px "Snell Roundhand","Apple Chancery",Georgia,serif';out.textAlign='center';out.textBaseline='middle';out.fillText('Merry Christmas',W/2,h.top+h.height*.57,W*.96)
  for(let side of [-1,1])sparkle(out,W/2+side*min(W*.47,out.measureText('Merry Christmas').width/2+size*.53),h.top+h.height*.55,size*.15)
- out.canvas.toBlob(blob=>{if(!blob)return notice('無法儲存，請再試一次');const link=document.createElement('a'),url=URL.createObjectURL(blob);link.href=url;link.download='Merry-Christmas-Owen.png';document.body.appendChild(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);notice('聖誕紀念照已拍好 ✧')})
+ out.canvas.toBlob(blob=>{if(!blob)return notice('無法儲存，請再試一次');const link=document.createElement('a'),url=URL.createObjectURL(blob);link.href=url;link.download='Moonweave-Christmas.png';document.body.appendChild(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);notice('聖誕紀念照已拍好 ✧')})
 }
+function engrave(){
+ const txt=design.name
+ label.clearRect(0,0,2048,256)
+ const range=glyphs(txt).length
+ const latin=/^[\x20-\x7E\u00C0-\u024F]+$/.test(txt)
+ label.font=latin?'italic 600 156px "Snell Roundhand", "Apple Chancery", Georgia, serif':'600 129px "Songti TC","PingFang TC","Microsoft JhengHei",sans-serif'
+ label.textAlign='center';label.textBaseline='middle'
+ const span=range>6?750:range>4?614:430
+ const width=label.measureText(txt).width
+ const scale=min(1,span/max(1,width))
+ label.save();label.translate(1024,126);label.scale(scale,max(.67,scale))
+ label.fillText(txt,0,0);label.restore()
+ inscription.needsUpdate=true
+ const k=range>6?.203:range>4?.117:0
+ for(const [i,part] of bands.entries())part.rotation.y=(i?1:-1)*k
+ document.title='月光織夢 · Merry Christmas'+(txt?', '+txt:'')
+ orb.setAttribute('aria-label',(txt?txt+' 的':'')+'聖誕水晶球。拖曳旋轉，輕點搖雪。')
+ $('#counter').textContent=range+' / 10'
+}
+function recolor(){
+ palette=palettes[design.gem]
+ for(const [key,m] of stones)m.color.set(palette[key])
+ duskLow.setRGB(...palette.sky.slice(0,3));duskHigh.setRGB(...palette.sky.slice(3))
+}
+function refresh(){background();resize();atmosphere(t);draw()}
+function restoreLink(){
+ design=readDesign();recolor();engrave();refresh()
+}
+function linkForGift(){
+ const url=new URL(location.href);url.search=''
+ url.hash=design.name==='Owen'&&design.gem==='sea'?'':new URLSearchParams({to:design.name,gem:design.gem}).toString()
+ return url.href
+}
+function commit(){
+ const u=linkForGift()
+ if(location.href!==u)history.replaceState(null,'',u)
+ return u
+}
+function resetInfo(){
+ $('#privacy').textContent='連結會包含刻字和配色，拿到連結的人都能看見。'
+ $('#manual').hidden=true
+}
+function chooseName(){
+ const val=safeName(field.value)
+ if(val!==field.value)field.value=val
+ design.name=val.trim();engrave();resetInfo()
+}
+function leave(save){
+ if(!editing)return
+ if(save){chooseName();commit()}
+ editing=false;main.classList.remove('editing')
+ studio.close();restoreLink()
+ opener.focus({preventScroll:true})
+}
+opener.onclick=()=>{
+ if(editing)return
+ spin(false);vel=0;angle=0;targetTilt=tilt=.161
+ editing=true;main.classList.add('editing');field.value=design.name
+ $('#gems input[value="'+design.gem+'"]').checked=true
+ resetInfo();studio.showModal();refresh()
+}
+field.oninput=e=>{if(!e.isComposing)chooseName()}
+field.oncompositionend=chooseName
+$('#gems').onchange=e=>{
+ if(!Object.hasOwn(palettes,e.target.value))return
+ design.gem=e.target.value;resetInfo();recolor();refresh()
+}
+$('#cancel').onclick=()=>leave(false)
+studio.oncancel=e=>{e.preventDefault();leave(false)}
+studio.onclick=e=>{
+ if(e.target!==studio)return
+ const b=studio.getBoundingClientRect()
+ if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)leave(false)
+}
+$('#giftForm').onsubmit=e=>{e.preventDefault();leave(true)}
+$('#copy').onclick=async()=>{
+ chooseName();const u=linkForGift()
+ try{
+  await navigator.clipboard.writeText(u)
+  if(!editing||linkForGift()!==u)return
+  leave(true);notice('已複製專屬連結 ♡')
+ }catch{
+  const target=$('#manual');target.value=u;target.hidden=false
+  $('#privacy').textContent='瀏覽器無法自動複製，請複製下方連結。'
+  refresh();target.focus();target.select()
+ }
+}
+addEventListener('hashchange',()=>editing?leave(false):restoreLink())
+recolor();engrave()
+
 resize();loop(0)
 })()
 </script></body></html>
