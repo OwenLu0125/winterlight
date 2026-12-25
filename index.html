@@ -129,7 +129,7 @@ legend{padding:0}
 </style></head>
 <body><main>
 <canvas id="sky"></canvas><canvas id="ribbons"></canvas><canvas id="air"></canvas>
-<canvas id="orb" tabindex="0" aria-label="Owen 的聖誕水晶球。拖曳或用方向鍵旋轉，輕點或按空白鍵搖雪。"></canvas>
+<canvas id="orb" tabindex="0" aria-label="Owen 的聖誕水晶球。小灰貓在雪地小屋前的大床上熟睡。拖曳或用方向鍵旋轉，輕點或按空白鍵搖雪。"></canvas>
 <h1><svg viewBox="0 0 90 24" fill="currentColor"><path id="flare" d="M0 12L57 11.4L57 12.6ZM69 0Q70 11 78 12Q70 13 69 24Q68 13 60 12Q68 11 69 0M83 3L84 6L87 7L84 8L83 11L82 8L79 7L82 6Z"/></svg>Merry Christmas<svg viewBox="0 0 90 24" fill="currentColor"><use href="#flare"/></svg></h1>
 <button id="customize" aria-label="訂製水晶球" title="訂製水晶球" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><path d="M2.5 8.5h19v4h-19zM4.5 12.5v8.3h15v-8.3M12 8.5v12M12 8C11 5 10 2.7 7.5 2.7c-3.8 0-3.7 5.3 1.1 5.3H12c1-3 2-5.3 4.5-5.3 3.8 0 3.7 5.3-1.1 5.3z"/></svg><span>訂製</span></button>
 <dialog id="studio" aria-labelledby="designTitle">
@@ -470,7 +470,7 @@ for(let i=0;i<16;i++)ball(house,.121*sin(i*pi/8),.677+.121*cos(i*pi/8),.783,.054
 for(let s of [-1,1])ball(house,.043*s,.55,.832,.059,red,.043,.025)
 bulb(house,0,1.12,.82,.073,hot);cyl(house,0,1.219,.827,.035,.141,.102,wood)
 // Scarf, knit hat and twig hands
-const man=group(village,-.027,ground,1.27);man.rotation.y=-.24;soft(village,0,1.27,1.18,.93);
+const man=group(village,1.369,ground,1.074);man.rotation.y=-.46;man.scale.setScalar(.86);soft(village,1.369,1.074,1.11,.92);
 ball(man,0,.348,0,.354,snow,.39,.34);ball(man,0,.87,0,.279,snow,.271,.269);
 for(let s of [-1,1]){
  ball(man,s*.103,.895,.251,.032,dark,.042,.024);ball(man,s*.103-.007,.908,.273,.009,hot)
@@ -492,7 +492,7 @@ function gift(x,z,size,m,rib,angle){
  box(p,0,.482,0,.164,.95,1.074,rib);box(p,0,.482,0,1.076,.961,.164,rib)
  for(let s of [-1,1]){let bow=mesh(p,new T.TorusGeometry(.151,.042,8,16),rib,.134*s,1.056,0);bow.scale.y=.59;bow.rotation.z=s*.5}
 }
-gift(.827,1.097,.389,red,brass,-.28);gift(1.331,.957,.292,brass,red,.16);gift(.544,1.417,.226,trim,brass,.27);gift(-.52,-1.23,.34,red,cream,.5)
+gift(-1.302,1.19,.375,red,brass,-.28);gift(-1.686,.977,.273,brass,red,.16);gift(-1.173,1.524,.221,trim,brass,.27);gift(-.52,-1.23,.34,red,cream,.5)
 function lamp(x,z){
  let p=group(village,x,ground,z);soft(village,x,z,.68,.61);
  cyl(p,0,.079,0,.074,.139,.16,dark);cyl(p,0,.49,0,.029,.049,.95,dark);
@@ -501,10 +501,10 @@ function lamp(x,z){
  cyl(p,0,1.314,0,.043,.232,.173,dark,4);cyl(p,0,1.359,0,.048,.186,.14,snow,4);ball(p,0,1.46,0,.038,brass)
  glow(p,0,1.116,.106,1.14,0xff8123,.87);glow(p,0,1.116,.129,.53,0xffc659,1)
 }
-lamp(-1.562,1.037);lamp(1.16,-1.54);
+lamp(-1.626,.698);lamp(1.16,-1.54);
 for(let side of [-1,1]){
  let prev;
- for(let i=0;i<10;i++){let a=(.508+i*.097)*side+.03,x=2.055*sin(a),z=2.055*cos(a),h=.293+(i%3===0?.085:0);
+ for(let i=2;i<10;i++){let a=(.508+i*.097)*side+.03,x=2.055*sin(a),z=2.055*cos(a),h=.293+(i%3===0?.085:0);
  box(village,x,ground+h/2,z,.108,h,.093,wood).rotation.y=a;ball(village,x,ground+h,z,.081,snow,.058,.073)
  if(prev)for(let u of [.106,.227])rod(village,v(x,ground+u,z),v(prev.x,ground+u,prev.z),.033,beams)
  prev={x,z}
@@ -534,6 +534,95 @@ ball(foxHead,0,-.05,.274,.041,dark,.032,.029)
 let muff=mesh(fox,new T.TorusGeometry(.184,.045,9,32),red,0,.344,0);muff.rotation.x=pi/2
 ball(fox,.293,.203,-.005,.138,fur,.252,.118).rotation.z=-.69
 ball(fox,.433,.368,-.005,.105,white,.169,.093).rotation.z=-.58
+
+// A sleigh bed in the clearing. Keep the bedding in the village's static batch.
+const bedZ=1.46,bed=group(village,0,ground,bedZ);
+soft(village,0,bedZ,2.9,1.65);
+function cord(parent,points,radius,material){
+ const path=new T.CatmullRomCurve3(points.map(p=>v(...p)));
+ mesh(parent,new T.TubeGeometry(path,points.length*4,radius,8),material)
+}
+const berry=mat(0xad253a),velvet=mat(0xd2494d),linen=mat(0xffedd6);
+for(const s of [-1,1]){
+ const z=s*.405;
+ cord(bed,[[-1.04,.23,z],[-.97,.11,z],[-.78,.065,z],[.78,.065,z],[.97,.11,z],[1.04,.23,z]],.045,beams);
+ for(const x of [-.76,.76])cyl(bed,x,.14,z,.055,.075,.15,brass)
+}
+box(bed,0,.21,0,1.97,.105,.9,wall);
+box(bed,0,.262,0,2,.034,.925,brass);
+for(const s of [-1,1]){
+ const x=.985*s,h=s<0?.68:.49;
+ box(bed,x,h/2+.09,0,.087,h-.18,.86,wall);
+ cord(bed,[[x,h-.03,-.43],[x,h+.06,0],[x,h-.03,.43]],.038,brass);
+ for(const z of [-.43,.43]){
+  cyl(bed,x,h/2+.068,z,.049,.057,h-.136,beams);
+  ball(bed,x,h,z,.066,brass)
+ }
+}
+// Plush quilt with piped edges and embroidered stars.
+box(bed,0,.363,0,1.86,.176,.8,berry);
+for(const s of [-1,1]){
+ const z=s*.4;
+ cyl(bed,0,.368,z,.102,.102,1.865,velvet).rotation.z=pi/2;
+ for(const y of [.3,.436])rod(bed,v(-.937,y,z*1.19),v(.937,y,z*1.19),.012,cream);
+ for(let k=-5;k<=5;k++){
+  const x=k*.17;
+  if(k%2)ball(bed,x,.368,s*.502,.016,cream)
+  else for(let j=0;j<3;j++){
+   const dx=.043*sin(j*pi/3),dy=.043*cos(j*pi/3);
+   rod(bed,v(x-dx,.368-dy,s*.503),v(x+dx,.368+dy,s*.503),.009,linen)
+  }
+ }
+}
+ball(bed,0,.446,0,.97,velvet,.076,.5);
+ball(bed,-.435,.55,0,.49,linen,.14,.433).rotation.z=-.1;
+
+// Batch at the local origin so the sleeping kitten can breathe as a single mesh.
+const kitten=new T.Group(),coat=mat(0x949bb0),stripe=mat(0x505770),blush=mat(0xff949c);
+ball(kitten,.226,.286,-.06,.574,coat,.339,.389);
+ball(kitten,.514,.225,.039,.308,coat,.271,.305);
+for(const x of [.079,.249,.41]){
+ const h=.286+.339*sqrt(1-((x-.226)/.574)**2);
+ ball(kitten,x,h-.052,-.062,.044,stripe,.062,.212).rotation.z=-.9*(x-.226)
+}
+// Curled, ringed tail with a cream tip.
+const tailPath=new T.CatmullRomCurve3([
+ v(.654,.316,-.136),v(.796,.245,.025),v(.74,.159,.254),v(.53,.133,.349),v(.313,.155,.371),v(.213,.207,.35)
+]);
+// Split the tube by cross-section so the stripes meet the fur without overlaps.
+const sides=12,tail=new T.TubeGeometry(tailPath,40,.098,sides);
+const plain=[],rings=[];
+for(let i=0;i<40;i++){
+ const section=i>=12&&i<27&&i%6<3?rings:plain;
+ section.push(...tail.index.array.subarray(i*sides*6,(i+1)*sides*6))
+}
+const markings=tail.clone();
+tail.setIndex(plain);markings.setIndex(rings);
+mesh(kitten,tail,coat);mesh(kitten,markings,stripe);
+ball(kitten,.207,.204,.35,.133,linen,.107,.107).rotation.z=-.46;
+for(const x of [-.57,-.192]){
+ ball(kitten,x,.116,.288,.134,coat,.114,.222);
+ ball(kitten,x,.094,.441,.126,linen,.099,.119)
+}
+const face=group(kitten,-.365,.409,.154);
+face.rotation.set(-.21,.068,-.113);
+ball(face,0,0,0,.438,coat,.352,.338);
+for(const s of [-1,1]){
+ const ear=group(face,s*.285,.24,-.015);ear.rotation.z=-s*.41;
+ cyl(ear,0,.054,0,.033,.176,.316,coat,18).scale.z=.69;
+ ball(ear,0,.21,0,.034,coat,.029,.023);
+ cyl(ear,0,.062,.051,.009,.105,.214,blush,14).scale.z=.75;
+ ball(face,s*.104,.257,.207,.034,stripe,.092,.033).rotation.x=-.75;
+ ball(face,s*.073,-.113,.304,.105,linen,.079,.041);
+ ball(face,s*.255,-.087,.264,.063,blush,.032,.022).rotation.y=s*.54;
+ cord(face,[[s*.088,.014,.332],[s*.154,-.023,.321],[s*.209,-.023,.299],[s*.248,.012,.278]],.018,dark);
+ cord(face,[[0,-.096,.351],[s*.032,-.125,.35],[s*.067,-.109,.348]],.009,dark);
+ for(const j of [-1,1])cord(face,[[s*.29,-.102+j*.026,.226],[s*.381,-.116+j*.04,.192],[s*.485,-.128+j*.066,.16]],.008,stripe)
+}
+ball(face,0,.246,.229,.037,stripe,.117,.032).rotation.x=-.75;
+ball(face,0,-.077,.348,.043,0x9c4956,.029,.024);
+batch(kitten);
+world.add(kitten);kitten.position.set(0,ground+.47,bedZ);
 
 // Batch static toys into a handful of draw calls.
 function batch(root,cast=true){
@@ -721,6 +810,7 @@ addEventListener('keydown',e=>{
 addEventListener('resize',()=>{background();resize()})
 function draw(){
  rig.rotation.y=angle;
+ if(!reduce)kitten.scale.y=1+.028*sin(t*2.12);
  cam.position.set(0,17.64*sin(tilt)-.32,17.64*cos(tilt));cam.rotation.set(-tilt,0,0);
  for(let [g,lum,phase] of glows)g.material.opacity=lum*(reduce?1:.84+.15*sin(phase+t*2.6))
  renderer.render(scene,cam)
